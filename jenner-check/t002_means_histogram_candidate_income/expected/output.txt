@@ -1,0 +1,14 @@
+                   Figure number - 1 Univariate Analysis of the continuous variable: CANDIDATE INCOME                  1
+                                                                                  15:35 Thursday, December 3, 2026
+
+                                                  The MEANS Procedure
+
+                                          Analysis Variable : candidate_income
+
+               N    N Miss         Minimum         Maximum            Mean          Median         Std Dev
+              --------------------------------------------------------------------------------------------
+              60         0    2564.0000000    8313.0000000    5359.5000000    5313.0000000    1681.0498889
+              --------------------------------------------------------------------------------------------
+
+
+                                                      ----END----

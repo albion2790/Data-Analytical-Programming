@@ -1,0 +1,122 @@
+                                                   The Jenner System              15:36 Thursday, December 3, 2026     1
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information               
+
+                                    Data Set                   LIB06725.TRAINING_DS
+                                    Response Variable          loan_approval_status
+                                    Number of Response Levels  2                   
+                                    Model                      binary logit        
+                                    Optimization Technique     Fisher's scoring    
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                    Response Profile                  
+                                    Probability modeled is loan_approval_status='N'   
+
+                                  Ordered Value  loan_approval_status  Total Frequency
+                                  -------------  --------------------  ---------------
+                                              1  N                                  36
+                                              2  Y                                  64
+
+                                                Class Level Information                 
+
+                                                                  Design Variables
+                               Class           Value                                    
+                               --------------  -----------  --------  --------  --------
+                               gender          Female              1                    
+                                               Male               -1                    
+                               family_members  0                   1         0         0
+                                               1                   0         1         0
+                                               2                   0         0         1
+                                               3                  -1        -1        -1
+                               loan_location   Rural               1         0          
+                                               Semiurban           0         1          
+                                               Urban              -1        -1          
+                               loan_history    0                   1                    
+                                               1                  -1                    
+                               marital_status  No                  1                    
+                                               Yes                -1                    
+                               qualification   Graduate            1                    
+                                               NotGraduate        -1                    
+                               employment      No                  1                    
+                                               Yes                -1                    
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC               132.684                   136.428
+                                  SC                135.289                   170.296
+                                  -2 Log L          130.684                   110.428
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     20.2552        12      0.0624
+                                   Score                17.9356        12      0.1177
+                                   Wald                 15.0350        12      0.2395
+
+                                              Type 3 Analysis of Effects              
+
+                                 Effect                DF  Wald Chi-Square  Pr > ChiSq
+                                 --------------  --------  ---------------  ----------
+                                 gender                 1           2.2957      0.1297
+                                 family_members         3           3.7685      0.2876
+                                 loan_location          2           0.6205      0.7333
+                                 loan_history           1           2.9880      0.0839
+                                 marital_status         1           1.7185      0.1899
+                                 qualification          1           4.7339      0.0296
+                                 employment             1           2.0868      0.1486
+                                 loan_amount            1           0.6831      0.4085
+                                 loan_duration          1           0.0126      0.9108
+
+                                        Analysis of Maximum Likelihood Estimates                         
+
+               Parameter                        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+               --------------  ---------  --------  --------  --------------  ---------------  ----------
+               Intercept                         1    1.0064          2.2358           0.2026      0.6526
+               gender          Female            1   -0.3831          0.2528           2.2957      0.1297
+               family_members  0                 1   -0.1275          1.0325           0.0153      0.9017
+               family_members  1                 1   -0.9772          0.5244           3.4726      0.0624
+               family_members  2                 1    0.3076          0.5022           0.3752      0.5402
+               loan_location   Rural             1   -0.3922          0.6593           0.3538      0.5520
+               loan_location   Semiurban         1    0.3540          0.4496           0.6202      0.4310
+               loan_history    0                 1    0.9203          0.5324           2.9880      0.0839
+               marital_status  No                1   -0.3401          0.2594           1.7185      0.1899
+               qualification   Graduate          1   -0.5564          0.2557           4.7339      0.0296
+               employment      No                1   -0.4013          0.2778           2.0868      0.1486
+               loan_amount                       1  -0.00379         0.00459           0.6831      0.4085
+               loan_duration                     1  -9.77E-4         0.00872           0.0126      0.9108
+
+                                                 Odds Ratio Estimates                               
+
+                                                                          95% Wald Confidence Limits
+                   Effect                                 Point Estimate                            
+                   -------------------------------------  --------------  ------------  ------------
+                   gender Female vs Male                           0.465         0.173         1.252
+                   family_members 0 vs 3                           0.397         0.008        19.369
+                   family_members 1 vs 3                           0.170         0.011         2.623
+                   family_members 2 vs 3                           0.613         0.099         3.781
+                   loan_location Rural vs Urban                    0.650         0.086         4.898
+                   loan_location Semiurban vs Urban                1.372         0.421         4.470
+                   loan_history 0 vs 1                             6.300         0.782        50.776
+                   marital_status No vs Yes                        0.507         0.183         1.400
+                   qualification Graduate vs NotGraduate           0.329         0.121         0.896
+                   employment No vs Yes                            0.448         0.151         1.332
+                   loan_amount                                     0.996         0.987         1.005
+                   loan_duration                                   0.999         0.982         1.016
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      78.3  Somers' D     0.565
+                             Percent Discordant      21.7  Gamma         0.565
+                             Percent Tied             0.0  Tau-a         0.263
+                             Pairs                   2304  c             0.783
+

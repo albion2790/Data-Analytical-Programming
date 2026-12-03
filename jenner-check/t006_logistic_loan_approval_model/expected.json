@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-03T15:36:01.516440Z",
+  "_captured_run_id": "r_9fb4b06ba88341259502ccdb45ace494",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set LIB06725.TRAINING_DS has 100 observations and 13 variables.",
+    "NOTE: The data set LIB06725.TESTING_DS has 100 observations and 12 variables.",
+    "NOTE: PROC LOGISTIC data=LIB06725.TRAINING_DS",
+    "NOTE: Output dataset LIB06725.TRAINING_OUT_DS written with 100 observations.",
+    "NOTE: OUTMODEL dataset LIB06725.TRAINING_DS_MODEL written."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

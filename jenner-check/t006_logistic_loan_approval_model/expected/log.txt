@@ -1,0 +1,95 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Stand-in for the author permanent library LIB06725: 100 synthetic loan applications */
+4
+5          data LIB06725.TRAINING_DS;
+6            length sme_loan_id_no $8 gender $6 family_members $2 loan_location $9
+7                   marital_status $3 qualification $12 employment $4;
+8            seed = 12345;
+9            do i = 1 to 100;
+10             sme_loan_id_no = cats('LP', put(1000 + i, 4.));
+11             seed = mod(seed * 16807, 2147483647); u1 = seed / 2147483647;
+12             seed = mod(seed * 16807, 2147483647); u2 = seed / 2147483647;
+13             seed = mod(seed * 16807, 2147483647); u3 = seed / 2147483647;
+14             seed = mod(seed * 16807, 2147483647); u4 = seed / 2147483647;
+15             seed = mod(seed * 16807, 2147483647); u5 = seed / 2147483647;
+16             seed = mod(seed * 16807, 2147483647); u6 = seed / 2147483647;
+17             seed = mod(seed * 16807, 2147483647); u7 = seed / 2147483647;
+18             seed = mod(seed * 16807, 2147483647); u8 = seed / 2147483647;
+19             seed = mod(seed * 16807, 2147483647); u9 = seed / 2147483647;
+20             seed = mod(seed * 16807, 2147483647); u10 = seed / 2147483647;
+21             gender = ifc(u1 < 0.55, 'Male', 'Female');
+22             family_members = scan('0 1 2 3+', 1 + floor(u2 * 4));
+23             loan_location = scan('Urban Semiurban Rural', 1 + floor(u3 * 3));
+24             marital_status = ifc(u4 < 0.6, 'Yes', 'No');
+25             qualification = ifc(u5 < 0.7, 'Graduate', 'NotGraduate');
+26             employment = ifc(u6 < 0.25, 'Yes', 'No');
+27             candidate_income = round(2500 + u7 * 6000);
+28             guarantee_income = round(u8 * 3000);
+29             loan_amount = round(80 + u9 * 200);
+30             loan_duration = 120 + 60 * floor(u2 * 5);
+31             loan_history = (u3 < 0.8);
+32             if 0.5 * loan_history + 0.2 * (qualification = 'Graduate') + 1.2 * u10 > 0.9
+33               then loan_approval_status = 'Y'; else loan_approval_status = 'N';
+34             output;
+35           end;
+36           drop i seed u1-u10;
+37         run;
+NOTE: DATA LIB06725.TRAINING_DS
+
+NOTE: a library was created by implicit reference at ./lib06725.
+
+NOTE: The data set LIB06725.TRAINING_DS has 100 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+38
+39         data LIB06725.TESTING_DS;
+40           set LIB06725.TRAINING_DS(drop=loan_approval_status);
+41         run;
+NOTE: DATA LIB06725.TESTING_DS
+
+
+NOTE: There were 100 observations read from the data set LIB06725.TRAINING_DS.
+NOTE: The data set LIB06725.TESTING_DS has 100 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+42
+43         /*Create a model using a l.r.a */
+44
+45
+46
+47         PROC LOGISTIC DATA = LIB06725.TRAINING_DS OUTMODEL=LIB06725.TRAINING_DS_MODEL;
+48         CLASS
+49         GENDER
+50         FAMILY_MEMBERS
+51         LOAN_LOCATION
+52         LOAN_HISTORY
+53         MARITAL_STATUS
+54         QUALIFICATION
+55         EMPLOYMENT;
+56         /*Above are categorical variables */
+57         MODEL LOAN_APPROVAL_STATUS = /* place here all predictor variables */
+58         /* LOAN_APPLICATION_STATUS is a target variable */
+59         GENDER
+60         FAMILY_MEMBERS
+61         LOAN_LOCATION
+62         LOAN_HISTORY
+63         MARITAL_STATUS
+64         QUALIFICATION
+65         EMPLOYMENT
+66         LOAN_AMOUNT
+67         LOAN_DURATION;
+68         OUTPUT OUT = LIB06725.TRAINING_OUT_DS P = PRED_PROB;
+69         /*PRED_PROB ->Predicted probablity - variable to hold the predicted probability
+70         OUT -> the output will be stored in the dataset
+71         Akaike Information criterion must ( AIC ) < SC (Schwarz Criterion) */
+72         RUN;
+NOTE: PROC LOGISTIC data=LIB06725.TRAINING_DS
+
+NOTE: Output dataset LIB06725.TRAINING_OUT_DS written with 100 observations.
+NOTE: OUTMODEL dataset LIB06725.TRAINING_DS_MODEL written.
+73
+74

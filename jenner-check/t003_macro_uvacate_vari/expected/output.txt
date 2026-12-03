@@ -1,0 +1,81 @@
+                            Univariate Analysis of the Categorical variable - QUALIFICATION                            1
+                                                                                  15:35 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                           qualification    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           Graduate               16       64.00            16        64.00
+                           NotGraduate             9       36.00            25       100.00
+                            Univariate Analysis of the Categorical variable - FAMILY_MEMBERS                           2
+                                                                                  15:35 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          family_members    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          0                        6       26.09             6        26.09
+                          1                        7       30.43            13        56.52
+                          2                        5       21.74            18        78.26
+                          3                        5       21.74            23       100.00
+
+                                                 Frequency Missing = 2
+                            Univariate Analysis of the Categorical variable - MARITAL_STATUS                           3
+                                                                                  15:35 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          marital_status    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          No                       6       25.00             6        25.00
+                          Yes                     18       75.00            24       100.00
+
+                                                 Frequency Missing = 1
+                              Univariate Analysis of the Categorical variable - EMPLOYMENT                             4
+                                                                                  15:35 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            employment    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            No                  17       70.83            17        70.83
+                            Yes                  7       29.17            24       100.00
+
+                                                 Frequency Missing = 1
+                             Univariate Analysis of the Categorical variable - LOAN_HISTORY                            5
+                                                                                  15:35 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                           loan_history    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      0           4       16.00             4        16.00
+                                      1          21       84.00            25       100.00
+                                Univariate Analysis of the Categorical variable - GENDER                               6
+                                                                                  15:35 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              gender    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Female          10       41.67            10        41.67
+                              Male            14       58.33            24       100.00
+
+                                                 Frequency Missing = 1
+                            Univariate Analysis of the Categorical variable - LOAN_LOCATION                            7
+                                                                                  15:35 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                           loan_location    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           Rural                   8       32.00             8        32.00
+                           Semiurban               9       36.00            17        68.00
+                           Urban                   8       32.00            25       100.00

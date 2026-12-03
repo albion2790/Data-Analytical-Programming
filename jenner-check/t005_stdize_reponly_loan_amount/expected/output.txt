@@ -1,0 +1,11 @@
+                 List the details of the observations with missing values in the variable - LOAN_AMOUNT                1
+                                                                                  15:36 Thursday, December 3, 2026
+
+sme_loan_id_no  gender  family_members  loan_location  marital_status  qualification  employment  candidate_income  guarantee_income  loan_amount  loan_duration  loan_history  loan_approval_status
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+LP1014          Female  2               Rural          Yes             Graduate       No                      7806              2954            .            360             1  Y
+LP1028          Male    0               Semiurban      Yes             NotGraduate    No                      7112              2908            .            300             1  Y
+LP1042          Male    2               Urban          Yes             Graduate       No                      6418              2862            .            240             0  Y
+LP1056          Female  0               Rural          Yes             Graduate       No                      5724              2816            .            180             1  N
+
+                                                      ----End----
