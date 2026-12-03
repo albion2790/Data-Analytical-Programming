@@ -1,0 +1,79 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Stand-in for the author permanent library LIB06725: 60 synthetic loan applications */
+4
+5          data LIB06725.TRAINING_DS;
+6            length sme_loan_id_no $8 gender $6 family_members $2 loan_location $9
+7                   marital_status $3 qualification $12 employment $4;
+8            do i = 1 to 60;
+9              sme_loan_id_no = cats('LP', put(1000 + i, 4.));
+10             gender = scan('Male Female Male Male Female', mod(i, 5) + 1);
+11             if mod(i, 13) = 0 then gender = '';
+12             family_members = scan('0 1 2 3+', mod(i, 4) + 1);
+13             if mod(i, 11) = 0 then family_members = '';
+14             loan_location = scan('Urban Semiurban Rural', mod(i, 3) + 1);
+15             marital_status = scan('Yes No Yes Yes', mod(i, 4) + 1);
+16             if mod(i, 17) = 0 then marital_status = '';
+17             qualification = scan('Graduate NotGraduate Graduate', mod(i, 3) + 1);
+18             employment = scan('No Yes No No', mod(i, 4) + 1);
+19             if mod(i, 19) = 0 then employment = '';
+20             candidate_income = 2500 + mod(i * 379, 6000);
+21             guarantee_income = mod(i * 211, 3000);
+22             loan_amount = 80 + mod(i * 37, 200);
+23             if mod(i, 14) = 0 then loan_amount = .;
+24             loan_duration = 120 + 60 * mod(i, 5);
+25             if mod(i, 23) = 0 then loan_duration = .;
+26             loan_history = (mod(i, 6) ne 0);
+27             loan_approval_status = scan('Y N Y Y N Y N Y Y Y', mod(i * i + 3 * i, 10) + 1);
+28             output;
+29           end;
+30           drop i;
+31         run;
+NOTE: DATA LIB06725.TRAINING_DS
+
+NOTE: a library was created by implicit reference at ./lib06725.
+
+NOTE: The data set LIB06725.TRAINING_DS has 60 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+32
+33         data LIB06725.TESTING_DS;
+34           set LIB06725.TRAINING_DS(obs=25 drop=loan_approval_status);
+35         run;
+NOTE: DATA LIB06725.TESTING_DS
+
+
+NOTE: There were 25 observations read from the data set LIB06725.TRAINING_DS.
+NOTE: The data set LIB06725.TESTING_DS has 25 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+36
+37         TITLE 'Figure number - 1 Univariate Analysis of the continuous variable: CANDIDATE INCOME';
+38         FOOTNOTE '----END----';
+39
+40         PROC MEANS DATA =LIB06725.TRAINING_DS N NMISS MIN MAX MEAN MEDIAN STD;
+41
+42         VAR CANDIDATE_INCOME;
+43
+44         RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+45
+46         ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+47
+48         PROC SGPLOT DATA =LIB06725.TRAINING_DS;
+49
+50         HISTOGRAM CANDIDATE_INCOME;
+51
+52         TITLE 'Figure number - 1  Univariate Analysis of the continuous variable: CANDIDATE_INCOME';
+53
+54         RUN;
+NOTE: PROC SGPLOT data=LIB06725.TRAINING_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg

@@ -1,0 +1,8 @@
+{
+  "bundle": "t003_macro_uvacate_vari",
+  "source_file": "DataAnalysis.sas",
+  "source_lines": "895-902,908-914",
+  "source_blob_sha": "b7902e5607f7859e8f60936ef51bb1052a48314c",
+  "source_commit": "cba65fd0f4582212a382bb7ccdbc5f384c71b108",
+  "notes": "MACRO_UVACATE_VARI definition and its seven calls on synthetic LIB06725.TESTING_DS; autoexec.sas builds the stand-in LIB06725 tables"
+}

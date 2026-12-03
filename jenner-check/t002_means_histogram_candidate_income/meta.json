@@ -1,0 +1,8 @@
+{
+  "bundle": "t002_means_histogram_candidate_income",
+  "source_file": "DataAnalysis.sas",
+  "source_lines": "156-173",
+  "source_blob_sha": "b7902e5607f7859e8f60936ef51bb1052a48314c",
+  "source_commit": "cba65fd0f4582212a382bb7ccdbc5f384c71b108",
+  "notes": "PROC MEANS + SGPLOT HISTOGRAM for CANDIDATE_INCOME, run as written on synthetic data; autoexec.sas builds the stand-in LIB06725 tables"
+}

@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-03T15:35:59.583271Z",
+  "_captured_run_id": "r_17a67a8631224f0b922b5651e6f386ca",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set LIB06725.TRAINING_DS has 60 observations and 13 variables.",
+    "NOTE: The data set LIB06725.TESTING_DS has 25 observations and 12 variables.",
+    "NOTE: Table LIB06725.TRAINING_DS_FI_MARITAL_STATUS created, with 2 rows and 2 columns.",
+    "NOTE: 3 row(s) updated in LIB06725.TRAINING_DS."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

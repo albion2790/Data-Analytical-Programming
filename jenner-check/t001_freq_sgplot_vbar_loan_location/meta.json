@@ -1,0 +1,8 @@
+{
+  "bundle": "t001_freq_sgplot_vbar_loan_location",
+  "source_file": "DataAnalysis.sas",
+  "source_lines": "56-72",
+  "source_blob_sha": "b7902e5607f7859e8f60936ef51bb1052a48314c",
+  "source_commit": "cba65fd0f4582212a382bb7ccdbc5f384c71b108",
+  "notes": "FREQ + SGPLOT VBAR for LOAN_LOCATION, run as written on synthetic LIB06725.TRAINING_DS; autoexec.sas builds the stand-in LIB06725 tables"
+}

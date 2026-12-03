@@ -1,0 +1,10 @@
+             Find the details of the observations with the missing values in the variable - MARITAL STATUS             1
+                                                                                  15:35 Thursday, December 3, 2026
+
+sme_loan_id_no  gender  family_members  loan_location  marital_status  qualification  employment  candidate_income  guarantee_income  loan_amount  loan_duration  loan_history  loan_approval_status
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+LP1017          Male    1               Rural                          Graduate       Yes                     2943               587          109            240             1  Y
+LP1034          Female  2               Semiurban                      NotGraduate    No                      3386              1174          138            360             1  Y
+LP1051          Female  3               Urban                          Graduate       No                      3829              1761          167            180             1  N
+
+                                                      ----End----

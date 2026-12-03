@@ -1,0 +1,11 @@
+                    Figure Number 3 - Univiarate Analysis of the Categorical Variale: LOAN_LOACTION                    1
+                                                                                  15:35 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                           loan_location    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           Rural                  20       33.33            20        33.33
+                           Semiurban              20       33.33            40        66.67
+                           Urban                  20       33.33            60       100.00
